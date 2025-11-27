@@ -1,0 +1,53 @@
+:root {
+    --color-primario: #0069a9;
+    --color-secundario: #12af83;
+    --color-contraste: 	#eeeeee;
+    --color-contraste2: #ffaeae;
+    --color-resalte: 	#8b1ec4;
+    --color-text1: #000;
+    --color-text2: #fff;
+
+}
+body {
+    background-color: #eeeeee;
+}
+
+main {
+    max-width: 1200px;
+}
+
+.container {
+    width: 55rem;
+    height: 40rem;
+    margin: calc(100dvw - 22.5rem) calc(100dvh - 20rem);
+    margin-top: 25%;
+    text-align: center;
+
+}
+
+.container h1 {
+    font-size: 3rem;
+    margin-bottom: 5rem;
+    font-weight: bolder;
+    color: var(--color-secundario);
+    text-shadow: 14px 14px 21px #ababab,
+                -14px -14px 21px #ffffff;;
+}
+
+.container p {
+    font-size: 1.4rem;
+    margin-bottom: 5rem;
+    font-weight: bold;
+    color: var(--color-text1);
+}
+
+.btn {
+    background-color: var(--color-primario);
+    width: 10rem;
+    padding: .5rem;
+    margin: auto;
+    border-radius: 10px;
+    color: var(--color-text2);
+    box-shadow: 14px 14px 21px #ababab,
+                -14px -14px 21px #ffffff;;
+}

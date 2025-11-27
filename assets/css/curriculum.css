@@ -1,0 +1,232 @@
+:root {
+    --color-primario:   #0069a9;
+    --color-secundario: #12af83;
+    --color-contraste: 	#eeeeee;
+    --color-contraste2: #ffaeae;
+    --color-resalte: 	#8b1ec4;
+    --color-sombra:     #aaa;
+    --color-text1:      #000;
+    --color-text2:      #fff;
+
+}
+
+
+/*ESTILOS HEADER*/
+
+.header {
+    width: 100rem;
+    height: 5rem;
+    margin: auto;
+    margin-top: 2rem;
+    position: fixed;
+    top: 2rem;
+    left: calc((100% - 100rem) /2);
+    z-index: 100;
+    
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+
+    background-color: transparent;
+    backdrop-filter: blur(15px);
+    border-radius: 5px;
+    box-shadow: 0 0 10px var(--color-sombra);
+
+    & ul {
+        width: 100%;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        align-content: center;
+        justify-content: space-around;
+    };
+
+    & ul li {
+        width: 17rem;
+        align-content: center;
+        align-items: center;
+    };
+}
+
+
+
+
+.ancla {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: bold;
+    padding: 1rem;
+
+    border-radius: 20px;
+    transition: background .5s ease,
+                color .5s ease;
+    &:hover{
+        transform: scale(.95);
+        background-color: var(--color-primario) ;
+        color: var(--color-text2);
+    }
+
+    &:active{
+        transform: scale(1.1);
+    }
+}
+
+
+.tittle {
+    width: 40%;
+    margin: 4rem;
+
+    font-size: 3rem;
+    font-weight: bolder;
+    cursor: pointer;
+
+    & span {
+        color: var(--color-primario);
+    }
+}
+
+@media (prefers-color-scheme:dark){
+    .header {
+        background-color: rgba(0, 0, 0, .5);
+    }
+}
+
+
+
+/*ESTILOS DEL MAIN*/
+
+.main {
+    max-width: 100rem;
+    height: auto;
+    min-height: 100dvh;
+    width: 90%;
+    background-color: var(--color-contraste);
+    margin: auto;
+    margin-top: 14rem;
+
+    
+}
+
+.main__container {
+    position: relative;
+    background-size: calc(100%/12) calc(100%/8);
+    background-image:
+        linear-gradient(#ccc 1px, transparent 1px)
+        linear-gradient(90deg, #ccc 1px, transparent 1px);
+
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(18, 2fr);
+    justify-content: space-evenly;
+    
+    min-height: 100%;
+    height: 137.5rem;
+    width: 100rem;
+    padding: 1rem;
+    box-shadow: 0 0 2px var(--color-sombra);
+    box-sizing: border-box;
+
+    & .sectionCv {
+        border: .4rem solid var(--color-sombra);
+        border-radius: 1rem;
+        cursor: pointer;
+        box-sizing: border-box;
+        background-color: #fff;
+        transition: all .5s ease-in-out;
+
+        grid-column: star-line / span 3;
+        grid-row: star-line / span 2;
+
+        text-align: center;   
+        position: relative;
+
+        & .esquina-0 {
+            position: absolute;
+            right: .5px;
+            top: .5px;
+            cursor:ne-resize;
+        }
+        & .esquina-1 {
+            position: absolute;
+            top: calc(100% - 8.5px);
+            left: calc(100% - 8.5px);
+            cursor: se-resize;
+        }
+        & .esquina-2 {
+            position: absolute;
+            right: calc(100% - 8.5px);
+            top: calc(100% - 8.5px);
+            cursor:sw-resize;
+        }
+        & .esquina-3 {
+            position: absolute;
+            bottom: calc(100% - 8.5px);
+            cursor: nw-resize;
+        }
+    }
+.handle {
+    z-index: 100;
+}
+
+
+    & .cajaMovimiento {
+        box-shadow: 0 0 10px var(--color-sombra);
+        opacity: .6;
+        user-select: none;
+        
+
+    }
+
+}
+
+.sectionCv:hover {
+    & .handle {
+        background-color: #fff;
+        border: 1px solid #000;
+        border-radius: 50px;
+        width: 8px;
+        height: 8px;
+    }
+
+}
+
+
+
+
+.añadir{
+    display: flex;
+    justify-content:first space-evenly;
+    position: fixed;
+    gap: 1rem;
+
+    left: 50%;
+    bottom: 1.5rem;
+    width: 8.5rem;
+    text-align: center;
+    font-size: 1.5rem;
+    padding: .5rem;
+
+    background-color: var(--color-primario);
+    color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 0 3px var(--color-text1);
+    cursor: pointer;
+
+    &:hover {
+        transform: scale(.95);
+    }
+
+    &:active{
+        transform: scale(1.1);
+    }
+
+    & img {
+        width: 1.7rem;
+        align-self: baseline;
+        color: var(--color-sombra);
+    }
+}
+
+
+
