@@ -7,8 +7,10 @@
     <link rel="stylesheet" href="./assets/css/curriculum.css">
     <link rel="stylesheet" href="./assets/css/reset.css">
 
-    <script src="./src/module/drag.mjs" defer></script>
-    <script src="./src/module/resize.mjs" defer></script>
+    <script type="module" src="./src/module/drag.mjs" defer></script>
+    <script type="module" src="./src/module/resize.mjs" defer></script>
+    <script type="module" src="./src/module/sidebar.mjs" defer></script>
+    <script type="module" src="./src/module/addText.js" defer></script>
 
 </head>
 <body>
@@ -22,9 +24,13 @@
         </ul>
     </header>
     <main class="main">
-        <section class="main__container">
-            
-        </section>
+        <aside class="sidebar">
+            <svg id="mover" class="side__btn side__icmov" fill="#000000" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <polygon points="16 8 13 5 13 7.3 8.7 7.3 8.7 3 11 3 8 0 5 3 7.3 3 7.3 7.3 3 7.3 3 5 0 8 3 11 3 8.7 7.3 8.7 7.3 13 5 13 8 16 11 13 8.7 13 8.7 8.7 13 8.7 13 11 16 8"></polygon> </g></svg>
+
+            <svg class="side__btn side__icText" fill="#000000"  viewBox="-192 -192 2304.00 2304.00" xmlns="http://www.w3.org/2000/svg" stroke="#000000" stroke-width="0.019200000000000002"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round" stroke="#CCCCCC" stroke-width="96"> <path d="m742.81 1024.051 185.984-512h62.336l186.112 512H742.81Zm605.056 469.888 120.32-43.776-387.328-1066.112H839.194L451.866 1450.163l120.32 43.776 124.16-341.888h527.36l124.16 341.888ZM1792 1728.051c0 35.2-28.672 64-64 64H192c-35.328 0-64-28.8-64-64v-1536c0-35.2 28.672-64 64-64h1536c35.328 0 64 28.8 64 64v1536Zm-64-1728H192c-105.856 0-192 86.144-192 192v1536c0 105.856 86.144 192 192 192h1536c105.856 0 192-86.144 192-192v-1536c0-105.856-86.144-192-192-192Z" fill-rule="evenodd"></path> </g><g id="SVGRepo_iconCarrier"> <path d="m742.81 1024.051 185.984-512h62.336l186.112 512H742.81Zm605.056 469.888 120.32-43.776-387.328-1066.112H839.194L451.866 1450.163l120.32 43.776 124.16-341.888h527.36l124.16 341.888ZM1792 1728.051c0 35.2-28.672 64-64 64H192c-35.328 0-64-28.8-64-64v-1536c0-35.2 28.672-64 64-64h1536c35.328 0 64 28.8 64 64v1536Zm-64-1728H192c-105.856 0-192 86.144-192 192v1536c0 105.856 86.144 192 192 192h1536c105.856 0 192-86.144 192-192v-1536c0-105.856-86.144-192-192-192Z" fill-rule="evenodd"></path> </g></svg>
+        </aside>
+        <div class="main__container">       
+        </div>
         <button class="añadir"><img src="./assets/recursos/añadir.png" alt="">Añadir</button>
     </main>
 

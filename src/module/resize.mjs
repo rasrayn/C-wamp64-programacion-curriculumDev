@@ -1,25 +1,32 @@
 'use strict';
+import { canvas, COLS, ROWS } from "./drag.mjs";
+import { btnSelected } from "./sidebar.mjs";
 
-
-let isResizing = false; 
-let resizeDirection = null;
+export let isResizing = false; 
+export let resizeDirection = null;
 let startX, startY;
 let startW, startH;
 
-const resize_margin = 8; //Margen donde activar resize
-const box = document.querySelector(".sectionCV");
+export const state = {
+    activeElement: null
+};
 
-function enableResizing(box) { 
-    
-    box.addEventListener("mousemove", (e) => {
+export const resize_margin = 8; //Margen donde activar resize
+const boxes = document.querySelectorAll(".sectionCV");
 
-        if (isResizing) return;
+boxes.forEach(enableResizing);
+
+export function enableResizing(box) { 
+
+    box.addEventListener('mousemove', (e) => {
+
+        if (isResizing || btnSelected) return;
 
         const rectangulo = box.getBoundingClientRect();
         const x = e.clientX - rectangulo.left;
         const y = e.clientY - rectangulo.top;
 
-        let cursor = "default";
+        let cursor = "pointer";
         resizeDirection = null;
 
         //deteccion de bordes
@@ -56,13 +63,14 @@ function enableResizing(box) {
 
     box.addEventListener('mousedown', (e) => { 
 
-        if(!resizeDirection) return; //si no es en la misma direccion que el resizedirection que no pueda hacer nada.
+        if(!resizeDirection || !state.activeElement) return; //si no es en la misma direccion que el resizedirection que no pueda hacer nada.
             
         e.stopPropagation(); //así no se mueve la caja 
         e.preventDefault(); 
             
             //marcamos que estamos en resizing
         isResizing = true; 
+        state.activeElement = box;
 
         startX = e.clientX; // Starx es igual a la x donde este la caja 
         startY = e.clientY
@@ -74,7 +82,7 @@ function enableResizing(box) {
     }); 
     
     document.addEventListener('mousemove', (e) => {
-        if (!isResizing) return;
+        if (!isResizing || !state.activeElement) return;
 
         const rectangulo = canvas.getBoundingClientRect();
 
@@ -109,21 +117,23 @@ function enableResizing(box) {
         nuevaW = Math.max(1, Math.round(nuevaW));
         nuevaH = Math.max(1, Math.round(nuevaH));
 
-        box.dataset.w = nuevaW;
-        box.dataset.h = nuevaH
+        state.activeElement.dataset.w = nuevaW;
+        state.activeElement.dataset.h = nuevaH
 
-        updateSize(box);
+        updateSize(state.activeElement);
     });
 
     document.addEventListener('mouseup', () => {
+        if (state.activeElement) {
+            state.activeElement.style.cursor = 'pointer';
+            state.activeElement = null;
+        }
         isResizing = false;
         resizeDirection = null;
-        box.style.cursor = 'default';
     });
-
-};
+}
     
-function updateSize(box) { 
-    box.style.gridColumn = `${box.dataset.col} / span ${box.dataset.w}`;
-    box.style.gridRow = `${box.dataset.row} / span ${box.dataset.h}`; 
+export function updateSize(boxElement) { 
+    boxElement.style.gridColumn = `${boxElement.dataset.col} / span ${boxElement.dataset.w}`;
+    boxElement.style.gridRow = `${boxElement.dataset.row} / span ${boxElement.dataset.h}`; 
 }

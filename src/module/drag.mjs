@@ -1,13 +1,15 @@
 "use strict";
 
+import { updateSize, isResizing, state, enableResizing } from "./resize.mjs"; 
+import { btnSelected } from "./sidebar.mjs";
 
 //Variables
 const añadir = document.querySelector(".añadir");
-const canvas = document.querySelector(".main__container");
+export const canvas = document.querySelector(".main__container");
 
 
-let COLS = 12;
-let ROWS = 8;
+export const COLS = 12;
+export const ROWS = 8;
 let rectangulo;
 let movePending = false;
 
@@ -30,7 +32,7 @@ function getFirstFreePosition() {
 //crear nueva caja 
 
 añadir.addEventListener('click', () => { 
-    const box = document.createElement('div'); 
+    const box = document.createElement('section'); 
     box.classList.add('sectionCv'); 
         
         const pos = getFirstFreePosition(); 
@@ -63,22 +65,24 @@ añadir.addEventListener('click', () => {
         let dragging = false; 
         let startX = 0, startY = 0; 
 
-        if(isResizing) return; 
+        if(isResizing || state.activeElement) return; 
         
         box.addEventListener("mousedown", (e) => { 
-            if (isResizing) return; 
+            if (isResizing || btnSelected) return; 
 
             box.classList.add("cajaMovimiento"); 
             box.style.cursor="grabbing";
 
             dragging = true; 
+            state.activeElement = box;
+
             startX = e.offsetX; 
             startY = e.offsetY; 
         
         }); 
         
         document.addEventListener("mousemove", (e) => { 
-            if(!dragging || isResizing) return; 
+            if(!dragging || isResizing || btnSelected) return; 
 
             if(!movePending) {
                 movePending = true;
@@ -111,5 +115,9 @@ añadir.addEventListener('click', () => {
             dragging = false; 
             box.style.cursor = 'grab'; 
             box.classList.remove("cajaMovimiento");
+
+            if(state.activeElement === box) {
+                state.activeElement = null;
+            }
         }) 
     }

@@ -64,7 +64,7 @@
     &:hover{
         transform: scale(.95);
         background-color: var(--color-primario) ;
-        color: var(--color-text2);
+        color: var(--color-text1);
     }
 
     &:active{
@@ -105,8 +105,68 @@
     margin: auto;
     margin-top: 14rem;
 
+    & .sidebar{
+        width: 4rem;
+        height: 20rem;
+        position: fixed;
+        left: -3rem;
+        top: calc(50% - 10rem);
+
+        background-color: var(--color-sombra);
+        border-radius: 10px;
+
+        transition: all .5s ease;
+        cursor: pointer;
+
+        &:hover {
+            left: 0px;
+            filter: none;
+            background-color: var(--color-contraste);
+            box-shadow: 0 0 8px var(--color-sombra);
+        }
+
+        @media (prefers-color-scheme:dark) {
+            background-color: var(--color-text1);
+            filter: brightness(.5);
+            .side__btn{
+                color: var(--color-text2);
+                &:hover{
+                    color: var(--color-text1);
+                }
+            }
+            .selected {
+                color: var(--color-contraste);
+            }
+        }
+    }
     
 }
+
+.side__btn {
+    color: var(--color-text1);   
+    transition: all .3s ease;
+
+    padding: 1rem;
+    scale: .9;
+
+    &:hover{
+        transform: scale(.8);
+        background-color: var(--color-primario);
+        color: var(--color-contraste);
+        border-radius: 10px;
+    }
+    &:active {
+        transform: scale(1.1);
+    }
+}
+
+
+
+.selected {
+        background-color: var(--color-primario);
+        color: var(--color-contraste);
+        border-radius: 10px;
+    }
 
 .main__container {
     position: relative;
@@ -130,7 +190,6 @@
     & .sectionCv {
         border: .4rem solid var(--color-sombra);
         border-radius: 1rem;
-        cursor: pointer;
         box-sizing: border-box;
         background-color: #fff;
         transition: all .5s ease-in-out;
